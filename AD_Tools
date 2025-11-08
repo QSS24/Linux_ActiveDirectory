@@ -1,0 +1,21 @@
+LatestWindowsDA.sh
+
+#! /bin/venv/ -bash
+Flush all 
+Set -x && Set E
+Global 
+Declare -s DNS_Scans = [input(Echo "pick domains to be scanned:")]
+User[] = ($@)
+
+ErrTrace { $AD_Scans }
+
+AD_Scans() { 
+    Active_Scans = { dcdiag /e /q /c | less && sort -nr 10 { } >&2 AD_issues(date).txt 
+    }
+    AD_rep = { Repadmin /repsummary /showattr */erroronly /showobjmetta | less && sort -nr && tail -n 10 "  " >1&2 | Active_rep(date).txt 
+    }
+    while $Active_Scans && $ AD_rep != empty do:
+        IFS = [:punc:]
+    read -rf User[] do:
+      
+}
